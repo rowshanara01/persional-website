@@ -1,0 +1,121 @@
+.home {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding-top: calc(64px + 3rem);
+  padding-bottom: 3rem;
+  padding-left: 6%;
+  padding-right: 6%;
+  position: relative;
+  overflow: hidden;
+  background: var(--bg);
+}
+
+.heroBg {
+  position: absolute; inset: 0; pointer-events: none;
+  background:
+    radial-gradient(ellipse 60% 50% at 70% 40%, rgba(56,189,248,.07) 0%, transparent 70%),
+    radial-gradient(ellipse 45% 45% at 15% 75%, rgba(129,140,248,.07) 0%, transparent 70%);
+}
+
+.pts {
+  position: absolute; inset: 0; overflow: hidden; pointer-events: none;
+}
+
+.heroGrid {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 4rem;
+  align-items: center;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.heroText {}
+
+.eyebrow {
+  font-family: 'Fira Code', monospace;
+  font-size: .82rem; color: var(--accent);
+  letter-spacing: .1em; margin-bottom: 1.1rem;
+  display: flex; align-items: center; gap: .6rem;
+}
+.eyebrow::before { content: ''; width: 28px; height: 1px; background: var(--accent); }
+
+.heroText h1 {
+  font-size: clamp(2.2rem, 5vw, 3.8rem);
+  font-weight: 700; line-height: 1.1;
+  letter-spacing: -.02em; margin-bottom: .45rem;
+}
+.nm { color: var(--accent); display: block; }
+
+.role { font-size: clamp(.95rem, 2vw, 1.2rem); color: var(--muted); margin-bottom: 1.4rem; }
+.hl { color: var(--accent2); font-weight: 500; }
+.cb {
+  display: inline-block; width: 2px; height: 1.1em;
+  background: var(--accent); vertical-align: text-bottom;
+  animation: blink 1s steps(1) infinite; margin-left: 1px;
+}
+@keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+
+.desc {
+  font-size: .96rem; color: #94a3b8;
+  max-width: 500px; margin-bottom: 2.2rem; line-height: 1.85;
+}
+
+.btns { display: flex; gap: .85rem; flex-wrap: wrap; }
+.bp {
+  padding: .7rem 1.6rem; background: var(--accent); color: var(--bg);
+  border: none; border-radius: 6px; font-size: .92rem; font-weight: 600;
+  text-decoration: none; transition: all .2s; display: inline-block;
+}
+.bp:hover { background: #7dd3fc; transform: translateY(-2px); }
+.bo {
+  padding: .7rem 1.6rem; background: transparent; color: var(--text);
+  border: 1px solid var(--border); border-radius: 6px;
+  font-size: .92rem; font-weight: 500;
+  text-decoration: none; transition: all .2s; display: inline-block;
+}
+.bo:hover { border-color: var(--accent); color: var(--accent); }
+
+.social { display: flex; gap: .7rem; margin-top: 1.8rem; }
+.social a {
+  width: 37px; height: 37px; border-radius: 8px;
+  border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--muted); text-decoration: none; transition: all .2s;
+}
+.social a:hover { border-color: var(--accent); color: var(--accent); background: rgba(56,189,248,.05); }
+
+.stats { display: flex; gap: 2.5rem; margin-top: 2.2rem; }
+.sn { font-size: 1.7rem; font-weight: 700; color: var(--accent); line-height: 1; }
+.sl { font-size: .76rem; color: var(--muted); margin-top: .2rem; }
+
+.avatar {
+  width: 360px; height: 360px; border-radius: 50%;
+  border: 3px solid rgba(56,189,248,.35);
+  overflow: hidden; position: relative; flex-shrink: 0;
+  box-shadow: 0 0 0 10px rgba(56,189,248,.06), 0 0 0 20px rgba(129,140,248,.04);
+}
+.avatar::before {
+  content: ''; position: absolute; inset: -12px; border-radius: 50%;
+  border: 1px dashed rgba(56,189,248,.22);
+  animation: spin 18s linear infinite; z-index: 2; pointer-events: none;
+}
+.avatar::after {
+  content: ''; position: absolute; inset: -22px; border-radius: 50%;
+  border: 1px dashed rgba(129,140,248,.12);
+  animation: spin 26s linear infinite reverse; z-index: 2; pointer-events: none;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes fup {
+  0%   { transform: translateY(110vh) scale(0); opacity: 0; }
+  10%  { opacity: .18; }
+  90%  { opacity: .18; }
+  100% { transform: translateY(-10vh) scale(1); opacity: 0; }
+}
+
+@media(max-width: 860px) {
+  .heroGrid { grid-template-columns: 1fr; }
+  .avatar { display: none; }
+}

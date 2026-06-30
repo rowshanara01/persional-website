@@ -1,0 +1,65 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #0b0f1a;
+  --bg2: #111827;
+  --accent: #38bdf8;
+  --accent2: #818cf8;
+  --green: #34d399;
+  --text: #e2e8f0;
+  --muted: #64748b;
+  --border: rgba(56,189,248,0.15);
+  --card: rgba(17,24,39,0.85);
+  --r: 12px;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  line-height: 1.7;
+  overflow-x: hidden;
+  cursor: none;
+}
+
+a, button { cursor: none; }
+
+::-webkit-scrollbar { width: 3px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 2px; }
+
+/* CURSOR */
+.cursor-dot {
+  position: fixed; width: 8px; height: 8px; border-radius: 50%;
+  background: var(--accent); pointer-events: none; z-index: 9999;
+  transform: translate(-50%,-50%); top: 0; left: 0;
+  transition: width .2s, height .2s, background .2s;
+}
+.cursor-ring {
+  position: fixed; width: 38px; height: 38px; border-radius: 50%;
+  border: 1.5px solid var(--accent); pointer-events: none; z-index: 9998;
+  transform: translate(-50%,-50%); opacity: .6; top: 0; left: 0;
+  transition: width .25s, height .25s, border-color .25s, opacity .25s;
+}
+.cursor-ring.hov { width: 56px; height: 56px; border-color: var(--accent2); opacity: 1; background: rgba(129,140,248,.06); }
+.cursor-dot.hov { width: 4px; height: 4px; background: var(--accent2); }
+
+/* SECTIONS */
+section { padding: 6rem 6%; }
+.s-inner { max-width: 1200px; margin: 0 auto; }
+.eyebrow {
+  font-family: 'Fira Code', monospace; font-size: .76rem; color: var(--accent);
+  letter-spacing: .1em; text-transform: uppercase; margin-bottom: .55rem;
+}
+.s-title { font-size: clamp(1.7rem, 3vw, 2.4rem); font-weight: 700; letter-spacing: -.02em; margin-bottom: .75rem; }
+.s-sub { color: var(--muted); font-size: .93rem; max-width: 500px; margin-bottom: 3rem; }
+
+/* REVEAL */
+.rv { opacity: 0; transform: translateY(22px); transition: opacity .5s ease, transform .5s ease; }
+.rv.on { opacity: 1; transform: translateY(0); }
+
+@media(max-width: 600px) { section { padding: 4.5rem 5%; } }
